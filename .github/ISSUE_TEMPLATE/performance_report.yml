@@ -1,0 +1,44 @@
+name: Performance / RAM Feedback
+description: Report high RAM usage, FPS drops, or server tick lag with Spark profile links.
+title: "[Performance]: "
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include a **Spark profiler link** so we can identify the exact bottleneck.
+        - Client FPS: `/sparkc profiler start --timeout 15`
+        - Server TPS/MSPT: `/spark profiler start --timeout 15`
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions & Modpack
+      placeholder: "MC 1.21.1 | NeoForge 21.1.265 | ForgeRust 0.1.0-alpha | Modpack name"
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: CPU / GPU / RAM Allocation
+      placeholder: "CPU / GPU / Allocated RAM (e.g. 4 GB)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: spark
+    attributes:
+      label: Spark Profile Link(s) & F3 Numbers
+      description: Paste your Spark link(s), average FPS, and F3 memory usage.
+      placeholder: "https://spark.lucko.me/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Situation / Notes
+      description: Where does the lag or high RAM happen (e.g. machine base, mob farm, world switching, JEI)?
+    validations:
+      required: false

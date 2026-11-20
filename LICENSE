@@ -1,0 +1,25 @@
+All Rights Reserved
+
+Copyright (c) 2026 ASTRO (ForgeRust). All Rights Reserved.
+
+This software, including all source code, compiled binaries, native libraries
+(forgerust_native.dll), assets, and documentation ("ForgeRust"), is the
+exclusive property of the author.
+
+Permitted Use:
+1. Players may download and use ForgeRust for personal gameplay from official
+   distribution channels (CurseForge and Modrinth).
+2. Modpack authors on CurseForge and Modrinth may include ForgeRust in their
+   modpacks ONLY through official CurseForge/Modrinth platform dependency
+   linking (never by bundling or re-hosting the JAR directly).
+
+Strictly Prohibited Without Prior Written Permission:
+- Copying, reproducing, mirroring, or re-uploading ForgeRust or any part of it
+  to any website, launcher, repository, or third-party distribution channel.
+- Modifying, decompiling for redistribution, cloning, forking, or creating
+  derivative mods or libraries based on ForgeRust.
+- Commercial use, resale, or claiming authorship of any part of ForgeRust.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.

@@ -1,0 +1,56 @@
+name: Bug / Crash Report
+description: Report a crash, OutOfMemory error, visual glitch, or mod compatibility bug in ForgeRust.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **ForgeRust**! Please fill out the details below so we can diagnose and fix it quickly.
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Minecraft version, NeoForge version, ForgeRust version, and Modpack (if any).
+      placeholder: "MC 1.21.1 | NeoForge 21.1.265 | ForgeRust 0.1.0-alpha | ATM10"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System & Architecture
+      options:
+        - Windows (x86_64)
+        - Linux (x86_64)
+        - macOS (Apple Silicon / ARM64)
+        - macOS (Intel x86_64)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: ram
+    attributes:
+      label: Allocated RAM & System RAM
+      placeholder: "Allocated: 4 GB (-Xmx4096m) | System RAM: 16 GB"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and the exact steps to reproduce it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs & Crash Report
+      description: Paste links to latest.log and crash-reports (e.g. mclo.gs) or drag-and-drop the files here.
+      placeholder: "https://mclo.gs/..."
+    validations:
+      required: true
