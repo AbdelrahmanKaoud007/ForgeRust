@@ -6,6 +6,47 @@ Official project page and issue tracker for **ForgeRust** (NeoForge Minecraft 1.
 
 ---
 
+## How ForgeRust Works
+
+### 1. Core Architecture (Java Adapter + Rust Native Runtime)
+
+```mermaid
+flowchart LR
+    MC["Minecraft 1.21.1\nNeoForge 21.1.x"] -->|"Mixins & Lifecycle Hooks"| AD["ForgeRust Java Adapter\nCompat & Auto-Stand-Down"]
+    AD -->|"RegisterNatives (JNI)"| RS[("Rust Native Runtime\nforgerust_native.dll\nAVX2 / FMA / SSE4.2")]
+    AD -->|"Non-Windows / Load Failure"| FB["Pure Java Fallback\nFail-Closed Safety Path"]
+```
+
+### 2. Off-Heap Compression Stores in Rust
+
+```mermaid
+flowchart LR
+    SP["Static Atlas Sprites\nRaw C NativeImage Buffers"] -->|"LZ77 pack + free C buffer"| S1[("Rust Sprite Store\nOn-demand pixel/unpack")]
+    LG["Client Translations\nClientLanguage Maps"] -->|"LZ77 block compress"| S2[("Rust Lang Store\nUTF-8 off-heap lookup")]
+    CC["Cold Chunk Sections\nNon-Ticking Server Chunks"] -->|"Hybrid Word-RLE + LZ77"| S3[("Rust Chunk Compactor\nTransparent inflate on read")]
+```
+
+### 3. Fast Chunk Loading & Singleplayer CoW Sharing
+
+```mermaid
+flowchart LR
+    MCA[("Region Files (.mca)\nCompressed NBT")] -->|"Parallel DEFLATE + Zero-DFU"| SRV["Integrated Server\nLevelChunk Sections"]
+    SRV -->|"Freeze & Share long[] (CoW)"| CLI["Local Client\nLevelChunk (Zero Duplicate Array)"]
+    CLI -->|"Block Edit (Write)"| DET["Copy-on-Write Detach\nSafe Private Copy"]
+```
+
+### 4. Adaptive Memory Lifecycle & OS RAM Trimming
+
+```mermaid
+flowchart LR
+    ST["Startup / TitleScreen\nPrune Mixin ASM & ScanData"] --> SUP["AdaptiveMemorySupervisor\nLifecycle & Pressure Control"]
+    IG["In-World Load / Pause\nPurge Ingredient & Model Caches"] --> SUP
+    EX["World Exit\nSever Dead World Graphs"] --> SUP
+    SUP -->|"GetProcessHeaps + Working-Set Trim"| OS[("Windows Physical RAM\nDecommit Free Native & Cold Pages")]
+```
+
+---
+
 ## Before Opening an Issue
 
 1. Confirm you are running the latest release of **ForgeRust** from **CurseForge** or **Modrinth**.
