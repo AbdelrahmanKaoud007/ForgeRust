@@ -1,6 +1,11 @@
 # ForgeRust
 
-Official project page and issue tracker for **ForgeRust** (NeoForge Minecraft 1.21.1).
+Official project page and issue tracker for **ForgeRust** (`v1.0.0` — NeoForge Minecraft `1.21.1`, `1.21.4`, and `26.1.2`).
+
+> **Version Support (`1.0.0`):**
+> - **Minecraft 1.21.1 (NeoForge 21.1.x):** Full release (Memory, Server, WorldGen, Rust Native Runtime, Client Rendering).
+> - **Minecraft 1.21.4 (NeoForge 21.4.x):** Full release (Memory, Server, WorldGen, Rust Native Runtime, Client Rendering).
+> - **Minecraft 26.1.2 (NeoForge 26.1.x):** Partially ported — full Core, Memory, Server, WorldGen, and Rust Native Runtime; remaining client rendering optimizations will follow in an upcoming update.
 
 > **License Notice:** ForgeRust is distributed under **All Rights Reserved**. This repository is for releases information, documentation, bug reports, and performance feedback; source code is not published here.
 
