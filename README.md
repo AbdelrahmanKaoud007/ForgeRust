@@ -15,7 +15,7 @@ This repository serves as the official documentation and issue tracker. ForgeRus
 - **Adaptive memory lifecycle:** Trims stale mod caches, idle DataFixerUpper (DFU) structures, and dead world graphs across loading, gameplay, and world exit, while supporting automatic heap uncommit without requiring custom JVM flags.
 - **Faster world loading & generation:** Parallel region-file reading, direct chunk decoding, persistent structure DFU caching, and accelerated terrain/biome math.
 - **Targeted rendering & gameplay optimizations:** Conservative occlusion culling, leaf-face culling, JEI deferred/compact indexing, and reduced per-tick allocation overhead.
-- **Universal multi-OS native runtime:** Bundles SHA-256 verified native libraries for Windows, Linux, and macOS with automatic pure-Java fallback and zero network calls or telemetry.
+- **Universal multi-OS native runtime:** Bundles SHA-256 verified native libraries for Windows, Linux, macOS, and Android ARM64 with automatic pure-Java fallback and zero network calls or telemetry.
 
 ## Downloads and installation
 
@@ -23,19 +23,20 @@ Official builds are published on [CurseForge](https://www.curseforge.com/minecra
 
 | Requirement | Support |
 | :--- | :--- |
-| Current release | `1.0.1` |
-| Mod loader | NeoForge |
+| Current release | `1.0.2` |
+| Mod loaders | Forge (`1.20.1`) & NeoForge (`1.21.1`, `1.21.4`, `26.1.2`) |
 | Environment | Client and dedicated server |
-| Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64` (bundled & SHA-256 verified) |
-| Fallback runtime | Automatic pure-Java fallback on unsupported platforms |
+| Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64`, Android `ARM64 (aarch64)` (bundled & SHA-256 verified) |
+| Fallback runtime | Automatic pure-Java fallback on unsupported platforms + self-healing `FeatureCrashGuard` |
 
-### Minecraft version support (`1.0.1`)
+### Minecraft version support (`1.0.2`)
 
-| Minecraft | NeoForge | Java | Port status |
+| Minecraft | Loader | Java | Port status |
 | :--- | :--- | :--- | :--- |
-| **1.21.1** | `21.1.x` | Java 21 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering) |
-| **1.21.4** | `21.4.x` | Java 21 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering) |
-| **26.1.2** | `26.1.x` | Java 25 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering) |
+| **1.20.1** | Forge `47.x` | Java 17 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering, SafeGuard) |
+| **1.21.1** | NeoForge `21.1.x` | Java 21 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering, SafeGuard) |
+| **1.21.4** | NeoForge `21.4.x` | Java 21 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering, SafeGuard) |
+| **26.1.2** | NeoForge `26.1.x` | Java 25 | **Full release** (Core, Memory, Server, WorldGen, Rust Native, Client Rendering, SafeGuard) |
 
 Place the matching JAR in your instance's `mods` directory and launch the game or server. No separate Rust installation or custom JVM flags are required. Always back up your worlds before installing or updating performance mods.
 
