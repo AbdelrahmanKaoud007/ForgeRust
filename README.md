@@ -23,13 +23,13 @@ Official builds are published on [CurseForge](https://www.curseforge.com/minecra
 
 | Requirement | Support |
 | :--- | :--- |
-| Current release | `1.0.2` |
+| Current release | `1.0.3` |
 | Mod loaders | Forge (`1.20.1`) & NeoForge (`1.21.1`, `1.21.4`, `26.1.2`) |
 | Environment | Client and dedicated server |
 | Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64`, Android `ARM64 (aarch64)` (bundled & SHA-256 verified) |
 | Fallback runtime | Automatic pure-Java fallback on unsupported platforms + self-healing `FeatureCrashGuard` |
 
-### Minecraft version support (`1.0.2`)
+### Minecraft version support (`1.0.3`)
 
 | Minecraft | Loader | Java | Port status |
 | :--- | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ ForgeRust integrates with Minecraft through NeoForge lifecycle hooks and Mixins.
 
 - Compresses selected static atlas sprites, language tables, and inactive chunk sections off-heap in Rust with on-demand decompression.
 - Uses copy-on-write sharing for selected singleplayer chunk and recipe data so the integrated server and client avoid keeping redundant copies.
-- Actively trims cold mod caches, idle DFU rewrite caches, and detached world references on world exit to help prevent world-switch out-of-memory failures.
+- Actively trims cold mod caches, deduplicates identical read-only JarJar/ZipFS archive buffers in RAM, trims idle DFU rewrite caches, and severs detached world references on world exit to help prevent world-switch out-of-memory failures.
 - Supports returning unused committed memory to the OS on supported JVM/platform configurations while respecting user JVM settings. Because moving data off-heap alone does not automatically lower total process RSS, both Java heap and OS process memory should be evaluated separately.
 
 ### Game optimizations
