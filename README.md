@@ -23,13 +23,13 @@ Official builds are published on [CurseForge](https://www.curseforge.com/minecra
 
 | Requirement | Support |
 | :--- | :--- |
-| Current release | `1.0.3` |
+| Current release | `1.1.0` |
 | Mod loaders | Forge (`1.20.1`) & NeoForge (`1.21.1`, `1.21.4`, `26.1.2`) |
 | Environment | Client and dedicated server |
 | Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64`, Android `ARM64 (aarch64)` (bundled & SHA-256 verified) |
 | Fallback runtime | Automatic pure-Java fallback on unsupported platforms + self-healing `FeatureCrashGuard` |
 
-### Minecraft version support (`1.0.3`)
+### Minecraft version support (`1.1.0`)
 
 | Minecraft | Loader | Java | Port status |
 | :--- | :--- | :--- | :--- |
