@@ -15,7 +15,7 @@ This repository serves as the official documentation and issue tracker. ForgeRus
 - **Adaptive memory lifecycle:** Trims stale mod caches, idle DataFixerUpper (DFU) structures, and dead world graphs across loading, gameplay, and world exit, while supporting automatic heap uncommit without requiring custom JVM flags.
 - **Faster world loading & generation:** Parallel region-file reading, direct chunk decoding, persistent structure DFU caching, and accelerated terrain/biome math.
 - **Targeted rendering & gameplay optimizations:** Conservative occlusion culling, leaf-face culling, JEI deferred/compact indexing, and reduced per-tick allocation overhead.
-- **Universal multi-OS native runtime:** Bundles SHA-256 verified native libraries for Windows, Linux, macOS, and Android ARM64 with automatic pure-Java fallback and zero network calls or telemetry.
+- **Universal multi-OS native runtime:** Bundles SHA-256 verified native libraries for Windows, Linux, and macOS with automatic pure-Java fallback and zero network calls or telemetry.
 
 ## Downloads and installation
 
@@ -23,13 +23,15 @@ Official builds are published on [CurseForge](https://www.curseforge.com/minecra
 
 | Requirement | Support |
 | :--- | :--- |
-| Current release | `1.1.0` |
+| Current release | `1.1.1` |
 | Mod loaders | Forge (`1.20.1`) & NeoForge (`1.21.1`, `1.21.4`, `26.1.2`) |
 | Environment | Client and dedicated server |
-| Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64`, Android `ARM64 (aarch64)` (bundled & SHA-256 verified) |
-| Fallback runtime | Automatic pure-Java fallback on unsupported platforms + self-healing `FeatureCrashGuard` |
+| Native runtime | Windows `x86_64`, Linux `x86_64`, macOS `ARM64` & `x86_64` (bundled & SHA-256 verified) |
+| Fallback runtime | Automatic pure-Java fallback on unsupported platforms (including Android / FCL Launcher) + self-healing `FeatureCrashGuard` |
 
-### Minecraft version support (`1.1.0`)
+> **Note on Android / FCL Launcher:** Native Rust binaries for Android (`aarch64-linux-android`) are currently unsupported. ForgeRust automatically runs in pure-Java fallback mode on Android devices.
+
+### Minecraft version support (`1.1.1`)
 
 | Minecraft | Loader | Java | Port status |
 | :--- | :--- | :--- | :--- |
